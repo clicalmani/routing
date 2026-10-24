@@ -8,9 +8,11 @@
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "Clicalmani\\Routing\\": "src/",
-            "Routing\\Test\\": "tests/"
+            "Clicalmani\\Routing\\": "src/"
         }
+    },
+    "autoload-dev": {
+        "Routing\\Test\\": "tests/"
     },
     "authors": [
         {

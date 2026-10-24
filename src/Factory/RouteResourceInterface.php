@@ -119,7 +119,7 @@ interface RouteResourceInterface
      * @param string|array $actions
      * @return self
      */
-    public function protect(string|array $actions) : self;
+    public function protect(string|array $actions, bool $hash = false) : self;
 
     /**
      * Set a name for the resource.

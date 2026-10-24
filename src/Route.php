@@ -429,9 +429,18 @@ class Route extends \ArrayObject implements Factory\RouteInterface, JsonSerializ
         return $this->protect;
     }
 
-    public function protect() : void
+    public function protect() : self
     {
         $this->protect = true;
+        return $this;
+    }
+
+    public function protectHash() : self
+    {
+        $segment = new Segment;
+        $segment->name = ':' . \Clicalmani\Core\Auth\EncryptionServiceProvider::hashParameter();
+        $this->appendSegment($segment);
+        return $this;
     }
 
     public function signature() : string

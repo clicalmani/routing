@@ -408,6 +408,20 @@ class Router implements Factory\RouterInterface
             $url .= '/' . ($segment->isParameter() ? rawurlencode((string) $map[$segment->getName()]) : $segment->name);
         }
 
+        if ($route->isProtected()) {
+            $params = array_merge(
+				...collect($route->getParameters())
+					->map(fn($seg) => [ltrim($seg->name, '?:') => $seg->value])
+					->toArray()
+			);
+			ksort($params);
+
+			$hash = enc()->createParametersHash($params);
+			$key  = enc()::storageKey($route, $params); // même méthode que verifyParameters
+
+			session()->set($key, $hash);
+        }
+
         return $url ?: '/';
     }
 

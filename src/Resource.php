@@ -213,17 +213,17 @@ class Resource extends \ArrayObject implements Factory\RouteResourceInterface
         return $this;
     }
 
-    public function protect(string|array $actions, bool $prevent_tampering = true) : self
+    public function protect(string|array $actions, bool $hash = false) : self
     {
         $actions = (array) $actions;
-        $hash_parameter = \Clicalmani\Core\Auth\EncryptionServiceProvider::hashParameter();
 
         /** @var \Clicalmani\Routing\Route */
         foreach ($this->storage as $route) {
             if ($route->isGettable() && in_array($route->action[1], $actions, true)) {
-                $route->protect();
+                if ($hash) $route->protectHash();
+                else $route->protect();
 
-                if ($prevent_tampering && class_exists(\App\Http\Middlewares\PreventRouteTampering::class)) {
+                if (class_exists(\App\Http\Middlewares\PreventRouteTampering::class)) {
                     $route->addMiddleware(\App\Http\Middlewares\PreventRouteTampering::class);
                 }
             }

@@ -286,5 +286,7 @@ interface RouteInterface
 
     public function isProtected() : bool;
 
-    public function protect() : void;
+    public function protect() : self;
+
+    public function protectHash() : self;
 }
