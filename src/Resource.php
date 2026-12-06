@@ -222,10 +222,6 @@ class Resource extends \ArrayObject implements Factory\RouteResourceInterface
             if ($route->isGettable() && in_array($route->action[1], $actions, true)) {
                 if ($hash) $route->protectHash();
                 else $route->protect();
-
-                if (class_exists(\App\Http\Middlewares\PreventRouteTampering::class)) {
-                    $route->addMiddleware(\App\Http\Middlewares\PreventRouteTampering::class);
-                }
             }
         }
 

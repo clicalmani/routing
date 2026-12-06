@@ -440,6 +440,7 @@ class Route extends \ArrayObject implements Factory\RouteInterface, JsonSerializ
         $segment = new Segment;
         $segment->name = ':' . \Clicalmani\Core\Auth\EncryptionServiceProvider::hashParameter();
         $this->appendSegment($segment);
+        $this->addMiddleware(\App\Http\Middlewares\PreventRouteTampering::class);
         return $this;
     }
 

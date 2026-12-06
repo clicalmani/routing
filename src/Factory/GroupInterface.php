@@ -51,9 +51,9 @@ interface GroupInterface
      * Define one or more middlewares on the routes group
      * 
      * @param string|string[] $name_or_classe Middleware name or class
-     * @return void
+     * @return self
      */
-    public function middleware(string|array $name_or_class) : void;
+    public function middleware(string|array $name_or_class) : self;
 
     /**
      * Remove one or more middlewares from the routes group

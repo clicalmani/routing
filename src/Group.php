@@ -120,7 +120,7 @@ class Group implements Factory\GroupInterface
         return $this;
     }
 
-    public function middleware(string|array $name_or_class) : void
+    public function middleware(string|array $name_or_class) : self
     {
         $name_or_class = (array) $name_or_class;
 
@@ -138,6 +138,8 @@ class Group implements Factory\GroupInterface
                 $route->addMiddleware($name);
             }
         }
+
+        return $this;
     }
 
     public function withoutMiddleware(string|array $name_or_class) : void
