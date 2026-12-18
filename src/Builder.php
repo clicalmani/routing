@@ -76,6 +76,11 @@ abstract class Builder
             }
         }
         
+        if (!$route && array_key_exists(404, Config::bootstrap('tps') ?? [])) {
+            \App\Providers\RouteServiceProvider::fireStatusRedirect(404);
+            die(app()->response);
+        }
+        
         /** @var callable(\Clicalmani\Routing\Route $route) : \Clicalmani\Routing\Route */
         if ($hook = $route?->beforeHook()) return $hook( $route );
 
